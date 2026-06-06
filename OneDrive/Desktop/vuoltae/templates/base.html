@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VUOLTAE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'brutal': ['"Space Grotesk"', 'monospace'],
+                    },
+                    colors: {
+                        'brutal-yellow': '#FFD700',
+                        'brutal-cyan': '#00D4FF',
+                        'brutal-bg': '#FDFBF7',
+                    },
+                    boxShadow: {
+                        'brutal': '4px 4px 0px 0px #000000',
+                        'brutal-hover': '2px 2px 0px 0px #000000',
+                    },
+                    borderWidth: {
+                        '3': '3px',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/htmx.org@1.9.10" defer></script>
+</head>
+<body class="bg-brutal-bg font-brutal text-gray-900 m-0 p-0">
+    <nav class="w-full border-b-3 border-black bg-brutal-yellow px-6 py-4 flex items-center shadow-brutal">
+        <h1 class="text-3xl font-black tracking-tighter uppercase">VUOLTAE</h1>
+        <span class="ml-auto text-sm font-semibold bg-white border-3 border-black px-3 py-1 shadow-brutal-sm rounded">🤖 AI Dashboard</span>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

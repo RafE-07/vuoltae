@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid-cols-3 gap-0 h-[calc(100vh-80px)]">
+    <!-- Column 1 – TODO -->
+    <div class="bg-brutal-yellow bg-opacity-10 border-r-3 border-black p-6 overflow-y-auto flex flex-col">
+        <h2 class="text-xl font-black border-b-3 border-black pb-2 mb-4 flex items-center gap-2">
+            ✅ <span>TODO List</span>
+        </h2>
+        <!-- Form to add task -->
+        <form hx-post="{% url 'add_todo' %}" hx-target="#todo-list" hx-swap="innerHTML" class="flex gap-2 mb-4">
+            {% csrf_token %}
+            <input type="text" name="text" placeholder="What needs doing?" required
+                class="flex-1 border-3 border-black bg-white px-3 py-2 font-medium shadow-brutal-sm placeholder-gray-500 focus:outline-none rounded-none">
+            <button type="submit"
+                class="bg-brutal-yellow border-3 border-black px-4 py-2 font-bold shadow-brutal hover:shadow-brutal-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all active:shadow-none active:translate-x-1 active:translate-y-1">
+                + Add
+            </button>
+        </form>
+        <div id="todo-list">
+            {% include 'partials/todo_list.html' %}
+        </div>
+    </div>
+
+    <!-- Column 2 – Newspaper -->
+    <div class="bg-white border-r-3 border-black p-6 overflow-y-auto">
+        <h2 class="text-xl font-black border-b-3 border-black pb-2 mb-4 flex items-center gap-2">
+            📰 <span>Breaking Newspaper</span>
+        </h2>
+        {% if news %}
+            <div class="space-y-4">
+                {% for item in news %}
+                    <div class="border-3 border-black p-3 shadow-brutal-sm bg-brutal-bg hover:translate-x-[2px] hover:translate-y-[2px] transition-transform">
+                        <div class="flex justify-between items-start">
+                            <span class="font-bold text-sm uppercase {% if item.language == 'bn' %}text-red-600{% else %}text-blue-600{% endif %}">
+                                {{ item.language|upper }}
+                            </span>
+                        </div>
+                        <h3 class="font-extrabold text-lg mt-1">{{ item.title }}</h3>
+                        <p class="text-sm text-gray-700 mt-1">{{ item.derivation }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="font-medium text-gray-500">No news yet. It will appear after the first refresh.</p>
+        {% endif %}
+    </div>
+
+    <!-- Column 3 – Weird Knowledge + Quotes -->
+    <div class="bg-brutal-cyan bg-opacity-10 p-6 overflow-y-auto flex flex-col gap-6">
+        <!-- Weird Knowledge -->
+        <div>
+            <h2 class="text-xl font-black border-b-3 border-black pb-2 mb-4 flex items-center gap-2">
+                🧠 <span>Weird Knowledge</span>
+            </h2>
+            {% if knowledge %}
+                <div class="border-3 border-black p-4 shadow-brutal bg-white">
+                    <p class="text-sm leading-relaxed whitespace-pre-line">{{ knowledge.fact }}</p>
+                </div>
+            {% else %}
+                <p class="text-gray-500 font-medium">Facts will appear after refresh.</p>
+            {% endif %}
+        </div>
+
+        <!-- Motivational Quotes -->
+        <div>
+            <h2 class="text-xl font-black border-b-3 border-black pb-2 mb-4 flex items-center gap-2">
+                💬 <span>Book Quotes</span>
+            </h2>
+            {% if quotes %}
+                <div class="space-y-3">
+                    {% for q in quotes %}
+                        <blockquote class="border-3 border-black p-3 shadow-brutal-sm bg-white">
+                            <p class="font-semibold text-sm italic">“{{ q.quote }}”</p>
+                            <footer class="text-xs font-bold mt-1 text-right">— {{ q.author }}</footer>
+                        </blockquote>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-gray-500 font-medium">Quotes will appear after refresh.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

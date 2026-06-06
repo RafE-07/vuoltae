@@ -1,0 +1,24 @@
+{% for todo in todos %}
+<div class="flex items-center justify-between border-3 border-black bg-white p-3 shadow-brutal-sm mb-2 group">
+    <div class="flex items-center gap-2">
+        <!-- Toggle complete -->
+        <form hx-post="{% url 'toggle_todo' todo.pk %}" hx-target="#todo-list" hx-swap="innerHTML">
+            {% csrf_token %}
+            <button type="submit" class="text-xl">
+                {% if todo.completed %}☑️{% else %}⬜{% endif %}
+            </button>
+        </form>
+        <span class="{% if todo.completed %}line-through text-gray-400{% else %}font-semibold{% endif %}">
+            {{ todo.text }}
+        </span>
+    </div>
+    <!-- Delete -->
+    <form hx-post="{% url 'delete_todo' todo.pk %}" hx-target="#todo-list" hx-swap="innerHTML"
+          class="opacity-0 group-hover:opacity-100 transition-opacity">
+        {% csrf_token %}
+        <button type="submit" class="text-red-500 font-bold hover:scale-110">✕</button>
+    </form>
+</div>
+{% empty %}
+<p class="text-gray-500 font-medium italic">No tasks yet. Add one above.</p>
+{% endfor %}
